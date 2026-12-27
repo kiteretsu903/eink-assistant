@@ -76,7 +76,7 @@ Name: "german"; MessagesFile: "compiler:Languages\German.isl"
 Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
 Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
 Name: "arabic"; MessagesFile: "compiler:Languages\Arabic.isl"
-Name: "hindi"; MessagesFile: "{#HindiIsl}"
+Name: "hindi"; MessagesFile: "{#HindiIsl},HindiSupplement.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
