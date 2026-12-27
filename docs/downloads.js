@@ -1,29 +1,14 @@
-(() => {
-  let returnFocus = null;
-
-  function dialogFor(platform) {
-    return document.querySelector(`#${platform}-download-dialog`);
-  }
-
-  document.querySelectorAll("[data-download-platform]").forEach((trigger) => {
-    trigger.addEventListener("click", (event) => {
-      const dialog = dialogFor(trigger.dataset.downloadPlatform);
-      if (!dialog || typeof dialog.showModal !== "function") return;
+const windowsDialog = document.querySelector("#windows-download-dialog");
+if (typeof windowsDialog.showModal === "function") {
+  document.querySelectorAll('.platform-download[aria-haspopup="dialog"]').forEach(link => {
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      returnFocus = trigger;
-      dialog.showModal();
-      dialog.querySelector("[data-dialog-close]")?.focus();
+      windowsDialog.showModal();
     });
   });
-
-  document.querySelectorAll(".download-dialog").forEach((dialog) => {
-    dialog.querySelector("[data-dialog-close]")?.addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
-    });
-    dialog.addEventListener("close", () => {
-      returnFocus?.focus();
-      returnFocus = null;
-    });
+  windowsDialog.querySelector("[data-dialog-close]").addEventListener("click", () => windowsDialog.close());
+  windowsDialog.addEventListener("click", event => {
+    if (event.target === windowsDialog) windowsDialog.close();
   });
-})();
+}

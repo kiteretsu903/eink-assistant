@@ -6,15 +6,15 @@
     <meta name="description" content="E-Ink Assistant는 macOS와 Windows에서 전자잉크 디스플레이의 명암, 어두운 영역의 세부 표현, 색상을 조정합니다.">
     <meta name="theme-color" content="#f2f0ea">
     <title>macOS 및 Windows용 E-Ink Assistant</title>
-    <link rel="stylesheet" href="../site.css?v=e98bc6eb4039">
-    <link rel="stylesheet" href="../a11y.css?v=ca7cfda26b5e">
+    <link rel="stylesheet" href="../site.css?v=739eceb18c22">
+    <link rel="stylesheet" href="../a11y.css?v=1129de080183">
     <link rel="stylesheet" href="../comparison.css?v=9c04baf7e58b">
-    <link rel="stylesheet" href="../features.css?v=2823bf46d238">
-    <link rel="stylesheet" href="../light-theme.css?v=db4276cb01f9">
-    <link rel="stylesheet" href="../gallery.css?v=2d6fcc071a24">
-    <link rel="stylesheet" href="../changelog.css?v=41c06e4bcfc9">
-    <link rel="stylesheet" href="../i18n.css?v=0626240f5e6d">
-    <link rel="stylesheet" href="../platforms.css?v=2153c2292169">
+    <link rel="stylesheet" href="../features.css?v=b34d2f45d8a8">
+    <link rel="stylesheet" href="../light-theme.css?v=a6d3bd5cf3a7">
+    <link rel="stylesheet" href="../gallery.css?v=490581db9063">
+    <link rel="stylesheet" href="../changelog.css?v=7fa85980788e">
+    <link rel="stylesheet" href="../i18n.css?v=0f70e0a960be">
+    <link rel="stylesheet" href="../platforms.css?v=842358d7f747">
   <link rel="canonical" href="https://kiteretsu903.github.io/eink-assistant/ko/">
 <link rel="alternate" hreflang="en" href="https://kiteretsu903.github.io/eink-assistant/">
 <link rel="alternate" hreflang="zh-Hans" href="https://kiteretsu903.github.io/eink-assistant/zh-Hans/">
@@ -54,30 +54,32 @@
         <div class="hero-copy">
           <h1>전자잉크 디스플레이를<br><em>사용 목적에 맞게 조정하세요.</em></h1>
           <p class="lede">선택한 전자잉크 디스플레이의 텍스트 명암, 어두운 영역의 세부 표현, 색상을 조정하세요. 다른 디스플레이는 바뀌지 않습니다.</p>
-          <div class="hero-actions platform-actions">
-            <a class="button platform-download" data-download-platform="mac" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-v2.8.dmg">
-              <svg class="platform-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.2 1.8-3.3 1.9-3.4a4.1 4.1 0 0 0-3.2-1.7c-1.4-.1-2.7.8-3.4.8-.7 0-1.7-.8-2.9-.8a4.4 4.4 0 0 0-3.7 2.2c-1.6 2.8-.4 6.9 1.1 9.1.8 1.1 1.7 2.3 2.9 2.2 1.1 0 1.6-.7 3.1-.7 1.4 0 1.9.7 3.1.7 1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.9-1.1-2.9-3.6ZM14.5 6.2c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3Z"></svg>
-              <span>macOS 2.8</span><span aria-hidden="true">↓</span>
-            </a>
-            <a class="button button-windows platform-download" data-download-platform="windows" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-Windows-1.4-Setup.exe">
-              <svg class="platform-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M3 5.2 10.6 4v7.3H3V5.2Zm8.6-1.4L21 2.5v8.8h-9.4V3.8ZM3 12.3h7.6v7.3L3 18.5v-6.2Zm8.6 0H21v8.8l-9.4-1.3v-7.5Z"></svg>
-              <span>Windows 1.4</span><span aria-hidden="true">↓</span>
-            </a>
-            <a class="button button-star" href="https://github.com/kiteretsu903/eink-assistant"><span aria-hidden="true">★</span><span class="github-star-label">GitHub에서 별표 주기</span></a>
+          <div class="download-platforms">
+            <div>
+              <a class="button platform-download" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-v2.8.dmg">
+                <svg class="platform-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.2 1.8-3.3 1.9-3.4a4.1 4.1 0 0 0-3.2-1.7c-1.4-.1-2.7.8-3.4.8-.7 0-1.7-.8-2.9-.8a4.4 4.4 0 0 0-3.7 2.2c-1.6 2.8-.4 6.9 1.1 9.1.8 1.1 1.7 2.3 2.9 2.2 1.1 0 1.6-.7 3.1-.7 1.4 0 1.9.7 3.1.7 1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.9-1.1-2.9-3.6ZM14.5 6.2c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3Z"></svg>
+                <span>macOS 2.8</span><span aria-hidden="true">↓</span>
+              </a>
+              <p><strong>macOS 14 이상</strong><br>Apple silicon 전용</p>
+            </div>
+            <div>
+              <a class="button button-windows platform-download" aria-haspopup="dialog" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-Windows-1.4-Setup.exe">
+                <svg class="platform-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M3 5.2 10.6 4v7.3H3V5.2Zm8.6-1.4L21 2.5v8.8h-9.4V3.8ZM3 12.3h7.6v7.3L3 18.5v-6.2Zm8.6 0H21v8.8l-9.4-1.3v-7.5Z"></svg>
+                <span>Windows 1.4</span><span aria-hidden="true">↓</span>
+              </a>
+              <p><strong>Windows 7 SP1부터 Windows 11까지</strong><br>x64 컴퓨터</p>
+            </div>
           </div>
-          <p class="fine-print">macOS 14+ · Apple Silicon / Windows 7–11 · x64</p>
+          <a class="button button-star" href="https://github.com/kiteretsu903/eink-assistant"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 2 3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1Z"/></svg><span>GitHub에서 별표 주기</span><bdi class="star-count"></bdi></a>
         </div>
         <div class="hero-visual" aria-label="디스플레이에 표시된 E-Ink Assistant 앱">
           <div class="sun"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="device-shadow"></div>
           <img class="app-window" src="../en/app-main-v2-1.png" alt="영어로 표시된 E-Ink Assistant 기본 조절 패널">
-          <div class="display-tag">나의 전자잉크<br>디스플레이</div><div class="calibration-mark" aria-hidden="true">+</div>
         </div>
       </section>
 
-      <section class="ticker" aria-label="제품 기능"><div class="ticker-track"><span>텍스트 명암 <b>✦</b> 어두운 영역의 세부 표현 <b>✦</b> 채도 + RGB <b>✦</b> 디스플레이별 프리셋 <b>✦</b> 텍스트 명암 <b>✦</b> 어두운 영역의 세부 표현 <b>✦</b> 채도 + RGB <b>✦</b> 디스플레이별 프리셋 <b>✦</b></span></div></section>
-
       <section class="comparison shell" id="comparison-text">
-        <div class="improvements-head"><div><p class="section-number">01 / 조절 기능 안내</p><h2>콘텐츠에 맞는<br><em>조절 기능을 선택하세요.</em></h2></div><p>텍스트 명암은 읽을 페이지의 글자를 어둡게 합니다. 영상 개선은 이미지의 어두운 부분을 드러냅니다. 채도와 RGB는 컬러 전자잉크 패널에 도움이 됩니다.</p></div>
+        <h2 class="improvements-head">콘텐츠에 맞는<br><em>조절 기능을 선택하세요.</em></h2>
         <div class="comparison-gallery">
           <figure class="gallery-card" data-before="조정 전" data-after="조정 후"><img src="../en/text-contrast-editorial.png" alt="읽기 페이지의 명암 조정 전후를 보여 주는 예시"><figcaption><strong>텍스트 명암</strong><span>읽기 쉽도록 희미한 본문과 보조 텍스트를 어둡게 합니다.</span></figcaption></figure>
           <figure class="gallery-card" data-before="조정 전" data-after="조정 후"><img src="../en/video-enhance-editorial.png" alt="풍경의 어두운 영역 개선 전후를 보여 주는 예시"><figcaption><strong>영상 개선</strong><span>사진과 동영상의 어두운 색조를 밝게 하여 어두운 영역의 세부 표현을 드러냅니다.</span></figcaption></figure>
@@ -87,22 +89,20 @@
       </section>
 
       <section class="feature-catalogue shell" id="features" aria-label="E-Ink Assistant 기능 목록">
-        <p class="section-number catalogue-section-number">02 / 기능 상세</p>
         <aside class="macos-card platform-summary">
-          <p class="catalogue-kicker">MAC과 WINDOWS</p>
           <h3>공통 조절 기능.<br>시스템별 제한 사항.</h3>
           <p>앱은 각 운영 체제에서 제공하는 공개 디스플레이 제어 기능을 사용합니다. 지원되지 않는 조절 기능은 숨기거나 이유를 안내합니다.</p>
-          <dl><div><dt>공통</dt><dd>텍스트 명암, 영상 개선, 곡선, 프리셋, 디스플레이별 설정.</dd></div><div><dt>macOS 전용</dt><dd>깜박임 줄이기와 디스플레이별 Night Shift / True Tone 제어.</dd></div><div><dt>WINDOWS 색상</dt><dd>지원 조건을 충족하는 Windows 10 2004 및 Windows 11 21H2+ 시스템에서 사용 가능합니다. 사용 가능 여부는 시스템과 하드웨어에 따라 다릅니다.</dd></div></dl>
+          <dl><div><dt>공통</dt><dd>텍스트 명암, 영상 개선, 곡선, 프리셋, 디스플레이별 설정.</dd></div><div><dt>macOS 전용</dt><dd>깜박임 줄이기와 디스플레이별 Night Shift 및 True Tone 제어.</dd></div><div><dt>WINDOWS 색상</dt><dd>지원 조건을 충족하는 Windows 10 2004 및 Windows 11 21H2+ 시스템에서 사용 가능합니다. 사용 가능 여부는 시스템과 하드웨어에 따라 다릅니다.</dd></div></dl>
         </aside>
         <div class="catalogue-groups">
-          <article class="feature-group"><p>01 / 읽기</p><h3>희미한 글자를 더 어둡게</h3><ul><li><strong>텍스트 명암</strong>은 명암이 낮은 페이지를 위해 네 단계를 제공합니다.</li><li>읽을 때 사용하세요. 영상 개선과는 별개의 기능입니다.</li></ul></article>
-          <article class="feature-group"><p>02 / 사진 + 동영상</p><h3>어두운 부분까지 선명하게</h3><ul><li><strong>영상 개선</strong>은 사진과 동영상의 어두운 영역을 밝게 하여 세부 표현을 드러냅니다.</li><li>어두운 글자도 밝아지므로 읽을 때는 끄세요.</li></ul></article>
-          <article class="feature-group"><p>03 / 컬러 전자잉크</p><h3>채도와 RGB 조정</h3><ul><li>프리셋이나 직접 조절 기능으로 제한된 색 영역을 보정하세요.</li><li>사용 가능 여부는 운영 체제, GPU, 드라이버, 디스플레이 출력 경로에 따라 다릅니다.</li></ul></article>
-          <article class="feature-group"><p>04 / 디스플레이별 설정</p><h3>패널마다 설정 유지</h3><ul><li>앱으로 변경할 전자잉크 디스플레이만 선택하세요.</li><li>서로 다른 디스플레이의 곡선을 저장하고 앱을 종료하면 설정을 원래대로 복원합니다.</li></ul></article>
+          <article class="feature-group"><h3>희미한 글자를 더 어둡게</h3><ul><li><strong>텍스트 명암</strong>은 명암이 낮은 페이지를 위해 네 단계를 제공합니다.</li><li>읽을 때 사용하세요. 영상 개선과는 별개의 기능입니다.</li></ul></article>
+          <article class="feature-group"><h3>어두운 부분까지 선명하게</h3><ul><li><strong>영상 개선</strong>은 사진과 동영상의 어두운 영역을 밝게 하여 세부 표현을 드러냅니다.</li><li>어두운 글자도 밝아지므로 읽을 때는 끄세요.</li></ul></article>
+          <article class="feature-group"><h3>채도와 RGB 조정</h3><ul><li>프리셋이나 직접 조절 기능으로 제한된 색 영역을 보정하세요.</li><li>사용 가능 여부는 운영 체제, GPU, 드라이버, 디스플레이 출력 경로에 따라 다릅니다.</li></ul></article>
+          <article class="feature-group"><h3>패널마다 설정 유지</h3><ul><li>앱으로 변경할 전자잉크 디스플레이만 선택하세요.</li><li>서로 다른 디스플레이의 곡선을 저장하고 앱을 종료하면 설정을 원래대로 복원합니다.</li></ul></article>
         </div>
       </section>
 
-      <section class="advanced shell"><div class="advanced-image" data-label="고급"><img src="../en/app-advanced-v2-1.png" alt="영어로 표시된 E-Ink Assistant 고급 색조 곡선 조절 패널"></div><div class="advanced-copy"><p class="section-number">03 / 선택적 세부 조정</p><h2>프리셋만으로 부족하다면<br><em>곡선을 조정하세요.</em></h2><p>곡선을 보면서 꺾임점, 감마, 블랙 포인트, 화이트 포인트를 변경하세요.</p><p>이름을 지정한 프리셋을 최대 다섯 개 저장하세요. 설정은 디스플레이별로 따로 저장됩니다.</p></div></section>
+      <section class="advanced shell"><div class="advanced-image"><img src="../en/app-advanced-v2-1.png" alt="영어로 표시된 E-Ink Assistant 고급 색조 곡선 조절 패널"></div><div class="advanced-copy"><h2>프리셋만으로 부족하다면<br><em>곡선을 조정하세요.</em></h2><p>곡선을 보면서 꺾임점, 감마, 블랙 포인트, 화이트 포인트를 변경하세요.</p><p>이름을 지정한 프리셋을 최대 다섯 개 저장하세요. 설정은 디스플레이별로 따로 저장됩니다.</p></div></section>
 
       <section class="platform-details shell" id="platforms">
         <section class="platform-comparison" aria-labelledby="comparison-title">
@@ -121,33 +121,51 @@
                 <tr><th scope="row">깜박임 줄이기</th><td>지원되는 외장 디스플레이에서 사용 가능하며, 전자잉크 디스플레이로 선택하면 켜짐</td><td>사용할 수 없습니다. Windows에는 통일된 디스플레이별 공개 디더링 제어 기능이 없으며, 대부분의 Windows 시스템에서는 필요하지 않을 가능성이 높습니다.</td></tr>
                 <tr><th scope="row">투명도 및 동작 줄이기</th><td>사용자가 한 번 확인하여 설치하는 도우미를 통해 사용 가능</td><td>Windows 7 SP1부터 호환되는 시스템 API를 통해 사용 가능</td></tr>
                 <tr><th scope="row">시스템 라이트 모드</th><td>변경하지 않음</td><td>Windows 10 1903+에서 앱 실행 중에만 Windows 라이트 모드 적용</td></tr>
-                <tr><th scope="row">Night Shift / 야간 모드</th><td>디스플레이별 Night Shift 및 True Tone 제외, 관리자 승인 및 재연결 필요</td><td>Windows 10 1703+에서 야간 모드 설정 제공, Windows 11 24H2+에서 야간 모드 직접 끄기 가능</td></tr>
-                <tr><th scope="row">미러링 / 복제 디스플레이</th><td>미러링된 물리 디스플레이도 개별 선택 가능</td><td>색조 곡선은 공유된 출력 소스에 영향을 주며, 채도와 RGB에는 확장 모드가 필요</td></tr>
-                <tr><th scope="row">변경 사항 복원</th><td>임시 곡선, 색상 프로필, 디더링은 종료 시 복원되지만 Night Shift / True Tone 제외 설정은 유지됨</td><td>임시 감마, 색상, 시각 효과, 야간 모드 변경은 종료 시 복원되며, 색상과 야간 모드는 비정상 종료 후에도 복구됨</td></tr>
+                <tr><th scope="row">Night Shift 또는 야간 모드</th><td>디스플레이별 Night Shift 및 True Tone 제외, 관리자 승인 및 재연결 필요</td><td>Windows 10 1703+에서 야간 모드 설정 제공, Windows 11 24H2+에서 야간 모드 직접 끄기 가능</td></tr>
+                <tr><th scope="row">미러링 또는 복제 디스플레이</th><td>미러링된 물리 디스플레이도 개별 선택 가능</td><td>색조 곡선은 공유된 출력 소스에 영향을 주며, 채도와 RGB에는 확장 모드가 필요</td></tr>
+                <tr><th scope="row">변경 사항 복원</th><td>임시 곡선, 색상 프로필, 디더링은 종료 시 복원되지만 Night Shift 및 True Tone 제외 설정은 유지됨</td><td>임시 감마, 색상, 시각 효과, 야간 모드 변경은 종료 시 복원되며, 색상과 야간 모드는 비정상 종료 후에도 복구됨</td></tr>
                 <tr><th scope="row">로그인 시 실행</th><td>지원</td><td>지원</td></tr>
                 <tr><th scope="row">현재 배포판의 인터페이스 언어</th><td>12개 언어</td><td>macOS와 동일</td></tr>
-                <tr><th scope="row">관리자 권한</th><td>선택 사항인 Night Shift / True Tone 제외 기능에만 필요</td><td>설치 프로그램과 앱에 필요</td></tr>
+                <tr><th scope="row">관리자 권한</th><td>선택 사항인 Night Shift 및 True Tone 제외 기능에만 필요</td><td>설치 프로그램과 앱에 필요</td></tr>
               </tbody>
             </table>
           </div>
         </section>
       </section>
 
-      <section class="download shell" id="download"><div class="download-content"><p class="section-number">다운로드</p><h2>나의 전자잉크를<br><em>더 편안하게.</em></h2><p>두 버전 모두 무료 오픈 소스입니다.</p><div class="download-platforms"><a class="button button-light platform-download" data-download-platform="mac" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-v2.8.dmg"><span>macOS 2.8</span><span aria-hidden="true">↓</span></a><a class="button button-light platform-download" data-download-platform="windows" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-Windows-1.4-Setup.exe"><span>Windows 1.4</span><span aria-hidden="true">↓</span></a></div><p class="fine-print light">macOS 14+ Apple silicon · Windows 7 SP1–11 x64</p></div><img src="../app-icon.png" alt="" class="giant-icon"></section>
+      <section class="download shell" id="download">
+        <div class="download-content">
+          <h2>나의 전자잉크를<br><em>더 편안하게.</em></h2>
+          <p>두 버전 모두 무료 오픈 소스입니다.</p>
+          <div class="download-platforms">
+            <div>
+              <a class="button button-light platform-download" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-v2.8.dmg">
+                <svg class="platform-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.2 1.8-3.3 1.9-3.4a4.1 4.1 0 0 0-3.2-1.7c-1.4-.1-2.7.8-3.4.8-.7 0-1.7-.8-2.9-.8a4.4 4.4 0 0 0-3.7 2.2c-1.6 2.8-.4 6.9 1.1 9.1.8 1.1 1.7 2.3 2.9 2.2 1.1 0 1.6-.7 3.1-.7 1.4 0 1.9.7 3.1.7 1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.9-1.1-2.9-3.6ZM14.5 6.2c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3Z"></svg>
+                <span>macOS 2.8</span><span aria-hidden="true">↓</span>
+              </a>
+              <p><strong>macOS 14 이상</strong><br>Apple silicon 전용</p>
+            </div>
+            <div>
+              <a class="button button-light platform-download" aria-haspopup="dialog" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-Windows-1.4-Setup.exe">
+                <svg class="platform-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M3 5.2 10.6 4v7.3H3V5.2Zm8.6-1.4L21 2.5v8.8h-9.4V3.8ZM3 12.3h7.6v7.3L3 18.5v-6.2Zm8.6 0H21v8.8l-9.4-1.3v-7.5Z"></svg>
+                <span>Windows 1.4</span><span aria-hidden="true">↓</span>
+              </a>
+              <p><strong>Windows 7 SP1부터 Windows 11까지</strong><br>x64 컴퓨터</p>
+            </div>
+          </div>
+        </div>
+        <img src="../app-icon.png" alt="" class="giant-icon">
+      </section>
     </main>
 
-    <dialog class="download-dialog" id="mac-download-dialog" aria-labelledby="mac-dialog-title">
-      <div class="dialog-panel"><button class="dialog-close" type="button" data-dialog-close aria-label="닫기">×</button><p class="dialog-platform">macOS 2.8</p><h2 id="mac-dialog-title">Mac에 설치</h2><ol class="install-steps"><li>DMG를 다운로드하고 여세요.</li><li>E-Ink Assistant를 이중 클릭하면 응용 프로그램 폴더에 설치되고 실행됩니다.</li></ol><div class="dialog-actions"><a class="button" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-v2.8.dmg">macOS 2.8 다운로드 <span aria-hidden="true">↓</span></a><a class="dialog-star" href="https://github.com/kiteretsu903/eink-assistant">도움이 되었다면 GitHub에서 별표를 주세요 <span aria-hidden="true">↗</span></a></div></div>
-    </dialog>
-
     <dialog class="download-dialog" id="windows-download-dialog" aria-labelledby="windows-dialog-title">
-      <div class="dialog-panel"><button class="dialog-close" type="button" data-dialog-close aria-label="닫기">×</button><p class="dialog-platform">WINDOWS 1.4</p><h2 id="windows-dialog-title">Windows에 설치</h2><ol class="install-steps"><li>설치 파일을 다운로드하고 실행하세요.</li><li>관리자 권한 요청을 승인하세요.</li><li>시작 메뉴 또는 시스템 트레이에서 E‑Ink Assistant를 여세요.</li></ol><p class="dialog-note">x64 컴퓨터의 Windows 7 SP1부터 Windows 11까지 지원합니다. 사용 가능한 조절 기능은 Windows 버전, GPU, 드라이버, 디스플레이 연결 방식에 따라 다릅니다.</p><div class="dialog-actions"><a class="button button-windows" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-Windows-1.4-Setup.exe">Windows 1.4 다운로드 <span aria-hidden="true">↓</span></a><a class="dialog-star" href="https://github.com/kiteretsu903/eink-assistant">도움이 되었다면 GitHub에서 별표를 주세요 <span aria-hidden="true">↗</span></a></div></div>
+      <div class="dialog-panel"><button class="dialog-close" type="button" data-dialog-close aria-label="닫기">×</button><p class="dialog-platform">WINDOWS 1.4</p><h2 id="windows-dialog-title">Windows에 설치</h2><ol class="install-steps"><li>설치 파일을 다운로드하고 실행하세요.</li><li>관리자 권한 요청을 승인하세요.</li><li>시작 메뉴 또는 시스템 트레이에서 E‑Ink Assistant를 여세요.</li></ol><p class="dialog-note">x64 컴퓨터의 Windows 7 SP1부터 Windows 11까지 지원합니다. 사용 가능한 조절 기능은 Windows 버전, GPU, 드라이버, 디스플레이 연결 방식에 따라 다릅니다.</p><div class="dialog-actions"><a class="button button-windows" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-Windows-1.4-Setup.exe">Windows 1.4 다운로드 <span aria-hidden="true">↓</span></a></div></div>
     </dialog>
 
     <footer class="site-footer shell"><span>© 2026 E‑Ink Assistant</span><a href="https://github.com/kiteretsu903/eink-assistant">GitHub에서 소스 보기 <span aria-hidden="true">↗</span></a></footer>
 
-
-    <script src="../downloads.js?v=f3f62c4bdf4f"></script>
-  <script src="../locale.js?v=9beb06331181"></script>
+    <script src="../downloads.js?v=dbdcc9aecc08"></script>
+    <script src="../stars.js?v=08359380e119"></script>
+    <script src="../locale.js?v=9beb06331181"></script>
   </body>
 </html>

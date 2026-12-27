@@ -30,7 +30,7 @@
 .feature-group:nth-child(3) { border-top-color: #d9a099; }
 .feature-group:nth-child(4) { border-top-color: #b5aecb; }
 
-.macos-card > p:not(.catalogue-kicker),
+.macos-card > p,
 .macos-card dd { color: #5d5b54; }
 
 .macos-card dl > div,

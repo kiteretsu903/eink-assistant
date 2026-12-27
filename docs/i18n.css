@@ -90,12 +90,6 @@ html[lang="ja"] .lede {
   line-height: 1.72;
 }
 
-html[lang^="zh"] .hero-actions,
-html[lang="ja"] .hero-actions {
-  flex-wrap: wrap;
-  gap: 14px 18px;
-}
-
 html[lang^="zh"] .feature-group h3,
 html[lang="ja"] .feature-group h3 {
   line-height: 1.12;
@@ -136,8 +130,6 @@ html[lang="ja"] .feature-group h3 {
   html[lang="ja"] .intro-grid,
   html[lang^="zh"] .advanced,
   html[lang="ja"] .advanced,
-  html[lang^="zh"] .improvements-head,
-  html[lang="ja"] .improvements-head,
   html[lang^="zh"] .feature-catalogue,
   html[lang="ja"] .feature-catalogue {
     grid-template-columns: 1fr;
@@ -173,9 +165,6 @@ html[lang="ja"] .feature-group h3 {
 
   html[lang^="zh"] .macos-card dl,
   html[lang="ja"] .macos-card dl { margin-top: 28px; }
-
-  html[lang^="zh"] .improvements-head,
-  html[lang="ja"] .improvements-head { gap: 22px; }
 
   html[lang^="zh"] .advanced,
   html[lang="ja"] .advanced { gap: 46px; }
@@ -226,7 +215,7 @@ html[lang="ja"] .feature-group h3 {
 .language-picker select { max-width: 190px; font-size: 13px; }
 .hero-copy, .hero-copy > *, .advanced > *, .feature-catalogue > *, .download-content { min-width: 0; }
 h1, h2, h3, p, li, dd, th, td, .button { overflow-wrap: break-word; }
-.hero-actions, .platform-actions, .dialog-actions { flex-wrap: wrap; }
+.dialog-actions { flex-wrap: wrap; }
 .button, .platform-download { white-space: normal; text-align: center; }
 .feature-comparison th, .feature-comparison td { text-align: start; }
 html[dir="rtl"] body { letter-spacing: normal; }
@@ -246,14 +235,13 @@ html[dir="rtl"] .release-version { text-align: start; }
   .hero-copy { max-width: 760px; }
 }
 @media (max-width: 760px) {
-  .language-picker select { max-width: 145px; }
+  .language-picker select { max-width: min(145px, 38vw); }
   .hero h1 { font-size: clamp(32px, 8vw, 46px); }
   .download-content { width: 100%; }
   html[dir="rtl"] .language-picker { margin-inline-start: auto; margin-inline-end: 0; }
 }
 .gallery-card::before { content: attr(data-before); }
 .gallery-card::after { content: attr(data-after); }
-.advanced-image::before { content: attr(data-label); }
 html[dir="rtl"] .feature-group li { padding-left: 0; padding-right: 15px; }
 html[dir="rtl"] .feature-group li::before { left: auto; right: 1px; }
 html[dir="rtl"] .install-steps li { padding-left: 0; padding-right: 36px; }

@@ -9,17 +9,10 @@
 }
 
 .github-star:hover { text-decoration: underline; text-underline-offset: 4px; }
-.github-star svg { display: block; width: 17px; height: 17px; overflow: visible; fill: currentColor; flex: 0 0 auto; }
+.github-star svg { display: block; width: 17px; height: 17px; overflow: visible; flex: 0 0 auto; }
 
-.hero-star {
-  min-height: 47px;
-  padding: 0 16px;
-  border: 1px solid var(--line);
-  color: var(--ink);
-  font-size: 12px;
-}
-
-.hero-star:hover { border-color: rgba(55, 54, 48, .42); text-decoration: none; }
+.star-count:empty { display: none; }
+.star-count { padding-inline-start: 10px; border-inline-start: 1px solid currentColor; font-variant-numeric: tabular-nums; }
 
 .hero-release {
   display: flex;
@@ -36,7 +29,7 @@
 
 .download { min-height: 468px; }
 .download-content { width: min(100%, 560px); }
-.download-content > p:not(.section-number):not(.fine-print) { margin-bottom: 24px; }
+.download-content > p { margin-bottom: 24px; }
 
 .changelog { padding: 72px 0 104px; }
 .changelog-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-bottom: 34px; }
@@ -60,15 +53,11 @@
 .release-list li + li { margin-top: 8px; }
 
 .changelog-github { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; margin-top: 44px; padding: 28px; border-top: 6px solid #d9a099; background: #f5e8e1; }
-.changelog-github p { width: 100%; margin: 0; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
 .changelog-github h2 { margin: 0; font-size: 36px; }
 .github-star-dark { padding: 12px 14px; background: var(--ink); color: var(--paper); }
 
 @media (max-width: 760px) {
   .hero-release { flex-wrap: wrap; width: 100%; margin-top: 15px; }
-  .hero-actions { align-items: stretch; flex-direction: column; }
-  .hero-actions .button,
-  .hero-star { justify-content: space-between; width: 100%; }
   .changelog { padding: 72px 0 76px; }
   .changelog-toolbar { align-items: stretch; flex-direction: column; gap: 18px; margin-bottom: 26px; }
   .platform-tabs { width: 100%; }

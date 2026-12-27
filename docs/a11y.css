@@ -6,7 +6,6 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .ticker-track { animation: none; }
 }
 
 @media (max-width: 760px) {

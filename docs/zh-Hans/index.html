@@ -6,15 +6,15 @@
     <meta name="description" content="E-Ink Assistant 为 macOS 和 Windows 上的墨水屏调校对比度、暗部细节与色彩。">
     <meta name="theme-color" content="#f2f0ea">
     <title>适用于 macOS 和 Windows 的 E-Ink Assistant</title>
-    <link rel="stylesheet" href="../site.css?v=e98bc6eb4039">
-    <link rel="stylesheet" href="../a11y.css?v=ca7cfda26b5e">
+    <link rel="stylesheet" href="../site.css?v=739eceb18c22">
+    <link rel="stylesheet" href="../a11y.css?v=1129de080183">
     <link rel="stylesheet" href="../comparison.css?v=9c04baf7e58b">
-    <link rel="stylesheet" href="../features.css?v=2823bf46d238">
-    <link rel="stylesheet" href="../light-theme.css?v=db4276cb01f9">
-    <link rel="stylesheet" href="../gallery.css?v=2d6fcc071a24">
-    <link rel="stylesheet" href="../changelog.css?v=41c06e4bcfc9">
-    <link rel="stylesheet" href="../i18n.css?v=0626240f5e6d">
-    <link rel="stylesheet" href="../platforms.css?v=2153c2292169">
+    <link rel="stylesheet" href="../features.css?v=b34d2f45d8a8">
+    <link rel="stylesheet" href="../light-theme.css?v=a6d3bd5cf3a7">
+    <link rel="stylesheet" href="../gallery.css?v=490581db9063">
+    <link rel="stylesheet" href="../changelog.css?v=7fa85980788e">
+    <link rel="stylesheet" href="../i18n.css?v=0f70e0a960be">
+    <link rel="stylesheet" href="../platforms.css?v=842358d7f747">
   <link rel="canonical" href="https://kiteretsu903.github.io/eink-assistant/zh-Hans/">
 <link rel="alternate" hreflang="en" href="https://kiteretsu903.github.io/eink-assistant/">
 <link rel="alternate" hreflang="zh-Hans" href="https://kiteretsu903.github.io/eink-assistant/zh-Hans/">
@@ -53,31 +53,33 @@
       <section class="hero shell">
         <div class="hero-copy">
           <h1>调校你的墨水屏<br><em>适应你的使用方式。</em></h1>
-          <p class="lede">调节所选墨水屏的文字对比度、暗部细节与色彩。其他显示器保持不变。</p>
-          <div class="hero-actions platform-actions">
-            <a class="button platform-download" data-download-platform="mac" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-v2.8.dmg">
-              <svg class="platform-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.2 1.8-3.3 1.9-3.4a4.1 4.1 0 0 0-3.2-1.7c-1.4-.1-2.7.8-3.4.8-.7 0-1.7-.8-2.9-.8a4.4 4.4 0 0 0-3.7 2.2c-1.6 2.8-.4 6.9 1.1 9.1.8 1.1 1.7 2.3 2.9 2.2 1.1 0 1.6-.7 3.1-.7 1.4 0 1.9.7 3.1.7 1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.9-1.1-2.9-3.6ZM14.5 6.2c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3Z"></svg>
-              <span>macOS 2.8</span><span aria-hidden="true">↓</span>
-            </a>
-            <a class="button button-windows platform-download" data-download-platform="windows" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-Windows-1.4-Setup.exe">
-              <svg class="platform-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M3 5.2 10.6 4v7.3H3V5.2Zm8.6-1.4L21 2.5v8.8h-9.4V3.8ZM3 12.3h7.6v7.3L3 18.5v-6.2Zm8.6 0H21v8.8l-9.4-1.3v-7.5Z"></svg>
-              <span>Windows 1.4</span><span aria-hidden="true">↓</span>
-            </a>
-            <a class="button button-star" href="https://github.com/kiteretsu903/eink-assistant"><span aria-hidden="true">★</span><span class="github-star-label">在 GitHub 上点亮星标</span></a>
+          <p class="lede">让文字更清晰，保留照片和视频的暗部细节。单独调节每台墨水屏，不影响其他显示器。</p>
+          <div class="download-platforms">
+            <div>
+              <a class="button platform-download" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-v2.8.dmg">
+                <svg class="platform-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.2 1.8-3.3 1.9-3.4a4.1 4.1 0 0 0-3.2-1.7c-1.4-.1-2.7.8-3.4.8-.7 0-1.7-.8-2.9-.8a4.4 4.4 0 0 0-3.7 2.2c-1.6 2.8-.4 6.9 1.1 9.1.8 1.1 1.7 2.3 2.9 2.2 1.1 0 1.6-.7 3.1-.7 1.4 0 1.9.7 3.1.7 1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.9-1.1-2.9-3.6ZM14.5 6.2c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3Z"></svg>
+                <span>macOS 2.8</span><span aria-hidden="true">↓</span>
+              </a>
+              <p><strong>macOS 14及以上</strong><br>Apple芯片</p>
+            </div>
+            <div>
+              <a class="button button-windows platform-download" aria-haspopup="dialog" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-Windows-1.4-Setup.exe">
+                <svg class="platform-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M3 5.2 10.6 4v7.3H3V5.2Zm8.6-1.4L21 2.5v8.8h-9.4V3.8ZM3 12.3h7.6v7.3L3 18.5v-6.2Zm8.6 0H21v8.8l-9.4-1.3v-7.5Z"></svg>
+                <span>Windows 1.4</span><span aria-hidden="true">↓</span>
+              </a>
+              <p><strong>Windows 7 SP1至11</strong><br>x64</p>
+            </div>
           </div>
-          <p class="fine-print">macOS 14+ · Apple Silicon / Windows 7–11 · x64</p>
+          <a class="button button-star" href="https://github.com/kiteretsu903/eink-assistant"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 2 3 6.4 7 1-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-1Z"/></svg><span>在GitHub上加星</span><bdi class="star-count"></bdi></a>
         </div>
         <div class="hero-visual" aria-label="显示器上的 E-Ink Assistant 应用">
           <div class="sun"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="device-shadow"></div>
           <img class="app-window" src="../en/app-main-v2-1.png" alt="E-Ink Assistant 英文界面的主控制面板">
-          <div class="display-tag">你的墨水屏<br>显示器</div><div class="calibration-mark" aria-hidden="true">+</div>
         </div>
       </section>
 
-      <section class="ticker" aria-label="产品功能"><div class="ticker-track"><span>文字对比度 <b>✦</b> 暗部细节 <b>✦</b> 饱和度 + RGB <b>✦</b> 按显示器保存预设 <b>✦</b> 文字对比度 <b>✦</b> 暗部细节 <b>✦</b> 饱和度 + RGB <b>✦</b> 按显示器保存预设 <b>✦</b></span></div></section>
-
       <section class="comparison shell" id="comparison-text">
-        <div class="improvements-head"><div><p class="section-number">01 / 控制选项的作用</p><h2>根据内容<br><em>选择调节方式。</em></h2></div><p>文字对比度让阅读页面的文字更深。视频暗部增强呈现图像暗部细节。饱和度与 RGB 改善彩色墨水屏的色彩。</p></div>
+        <h2 class="improvements-head">根据内容<br><em>选择调节方式。</em></h2>
         <div class="comparison-gallery">
           <figure class="gallery-card" data-before="调整前" data-after="调整后"><img src="../en/text-contrast-editorial.png" alt="阅读页面对比度调整前后的示意图"><figcaption><strong>文字对比度</strong><span>加深浅色正文和次要文字，方便阅读。</span></figcaption></figure>
           <figure class="gallery-card" data-before="调整前" data-after="调整后"><img src="../en/video-enhance-editorial.png" alt="风景图像暗部细节调整前后的示意图"><figcaption><strong>视频暗部增强</strong><span>提亮照片和视频的暗部，呈现阴影细节。</span></figcaption></figure>
@@ -87,22 +89,20 @@
       </section>
 
       <section class="feature-catalogue shell" id="features" aria-label="E-Ink Assistant 功能列表">
-        <p class="section-number catalogue-section-number">02 / 功能详解</p>
         <aside class="macos-card platform-summary">
-          <p class="catalogue-kicker">MAC 与 WINDOWS</p>
           <h3>通用的控制选项。<br>各系统的使用限制。</h3>
           <p>应用使用各操作系统提供的公开显示控制接口。不支持的控制项会隐藏或说明原因。</p>
-          <dl><div><dt>两个平台均支持</dt><dd>文字对比度、视频暗部增强、曲线、预设以及按显示器保存设置。</dd></div><div><dt>仅限 macOS</dt><dd>减少抖动，以及按显示器处理 Night Shift / 原彩显示。</dd></div><div><dt>WINDOWS 色彩控制</dt><dd>适用于符合条件的 Windows 10 2004 和 Windows 11 21H2+ 系统；可用性取决于系统和硬件。</dd></div></dl>
+          <dl><div><dt>两个平台均支持</dt><dd>文字对比度、视频暗部增强、曲线、预设以及按显示器保存设置。</dd></div><div><dt>仅限 macOS</dt><dd>减少抖动，按显示器设置Night Shift和原彩显示。</dd></div><div><dt>WINDOWS 色彩控制</dt><dd>适用于符合条件的 Windows 10 2004 和 Windows 11 21H2+ 系统；可用性取决于系统和硬件。</dd></div></dl>
         </aside>
         <div class="catalogue-groups">
-          <article class="feature-group"><p>01 / 阅读</p><h3>让浅色文字更深</h3><ul><li><strong>文字对比度</strong>为低对比度页面提供四个级别。</li><li>适合阅读时使用；与视频暗部增强分开设置。</li></ul></article>
-          <article class="feature-group"><p>02 / 照片 + 视频</p><h3>呈现暗部细节</h3><ul><li><strong>视频暗部增强</strong>提亮照片和视频中的阴影细节。</li><li>阅读时请关闭，因为它也会让深色文字变浅。</li></ul></article>
-          <article class="feature-group"><p>03 / 彩色墨水屏</p><h3>调节饱和度与 RGB</h3><ul><li>使用预设或直接调节，补偿有限的色域。</li><li>可用性取决于操作系统、GPU、驱动程序和显示连接路径。</li></ul></article>
-          <article class="feature-group"><p>04 / 按显示器设置</p><h3>为每块面板保留设置</h3><ul><li>只标记希望由应用调节的墨水屏。</li><li>为不同显示器保存曲线，退出应用时恢复设置。</li></ul></article>
+          <article class="feature-group"><h3>让浅色文字更深</h3><ul><li><strong>文字对比度</strong>为低对比度页面提供四个级别。</li><li>适合阅读时使用；与视频暗部增强分开设置。</li></ul></article>
+          <article class="feature-group"><h3>呈现暗部细节</h3><ul><li><strong>视频暗部增强</strong>提亮照片和视频中的阴影细节。</li><li>阅读时请关闭，因为它也会让深色文字变浅。</li></ul></article>
+          <article class="feature-group"><h3>调节饱和度与 RGB</h3><ul><li>使用预设或直接调节，补偿有限的色域。</li><li>可用性取决于操作系统、GPU、驱动程序和显示连接路径。</li></ul></article>
+          <article class="feature-group"><h3>为每块面板保留设置</h3><ul><li>只标记希望由应用调节的墨水屏。</li><li>为不同显示器保存曲线，退出应用时恢复设置。</li></ul></article>
         </div>
       </section>
 
-      <section class="advanced shell"><div class="advanced-image" data-label="高级"><img src="../en/app-advanced-v2-1.png" alt="E-Ink Assistant 英文界面的高级色调曲线控制"></div><div class="advanced-copy"><p class="section-number">03 / 可选微调</p><h2>预设不够用时<br><em>亲自调节曲线。</em></h2><p>一边查看曲线，一边调节拐点、伽马、黑点和白点。</p><p>最多可保存五个命名预设。每台显示器的设置单独保存。</p></div></section>
+      <section class="advanced shell"><div class="advanced-image"><img src="../en/app-advanced-v2-1.png" alt="E-Ink Assistant 英文界面的高级色调曲线控制"></div><div class="advanced-copy"><h2>预设不够用时<br><em>亲自调节曲线。</em></h2><p>一边查看曲线，一边调节拐点、伽马、黑点和白点。</p><p>最多可保存五个命名预设。每台显示器的设置单独保存。</p></div></section>
 
       <section class="platform-details shell" id="platforms">
         <section class="platform-comparison" aria-labelledby="comparison-title">
@@ -111,7 +111,7 @@
             <table class="feature-comparison">
               <thead><tr><th scope="col">功能</th><th scope="col"><span class="platform-column-title"><svg viewbox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="16" rx="2"><path d="M11 27h10M16 22v5"></svg><span>macOS</span></span></th><th scope="col"><span class="platform-column-title"><svg viewbox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="2"><path d="M5 21h22M21 24.5h.1M24.5 24.5h.1"></svg><span>Windows</span></span></th></tr></thead>
               <tbody>
-                <tr><th scope="row">支持的系统</th><td><strong>macOS 14 或更新版本</strong><br>仅支持 Apple 芯片</td><td><strong>Windows 7 SP1 至 Windows 11</strong><br>x64 计算机</td></tr>
+                <tr><th scope="row">支持的系统</th><td><strong>macOS 14及以上</strong><br>Apple芯片</td><td><strong>Windows 7 SP1至11</strong><br>x64</td></tr>
                 <tr><th scope="row">应用所在位置</th><td>菜单栏</td><td>系统托盘</td></tr>
                 <tr><th scope="row">选择指定的墨水屏</th><td>支持。其他显示器保持不变。</td><td>与 macOS 相同</td></tr>
                 <tr><th scope="row">文字对比度</th><td>四个级别：中等、强、锐利、实边</td><td>与 macOS 相同</td></tr>
@@ -121,33 +121,51 @@
                 <tr><th scope="row">减少抖动</th><td>适用于受支持的外接显示器；将显示器标记为墨水屏时自动开启</td><td>不支持。Windows 没有统一的公开接口来按显示器控制抖动，而且多数 Windows 系统可能并不需要此功能。</td></tr>
                 <tr><th scope="row">减少透明度与动态效果</th><td>通过用户确认一次的辅助指令提供</td><td>从 Windows 7 SP1 起可通过兼容的系统 API 使用</td></tr>
                 <tr><th scope="row">系统浅色模式</th><td>不更改</td><td>Windows 10 1903+ 支持仅在应用运行期间使用 Windows 浅色模式</td></tr>
-                <tr><th scope="row">Night Shift / 夜间模式</th><td>按显示器排除 Night Shift 与原彩显示；需要管理员批准并重新连接显示器</td><td>Windows 10 1703+ 可打开夜间模式设置；Windows 11 24H2+ 可直接禁用夜间模式</td></tr>
-                <tr><th scope="row">镜像 / 复制显示器</th><td>镜像中的物理显示器仍可单独选择</td><td>色调曲线影响共享的显示源；饱和度与 RGB 需要扩展模式</td></tr>
-                <tr><th scope="row">恢复更改</th><td>退出时恢复临时曲线、颜色配置文件和抖动设置；Night Shift / 原彩显示排除设置会保留</td><td>退出时恢复临时伽马、色彩、视觉效果和夜间模式更改；异常退出后也可恢复色彩和夜间模式</td></tr>
+                <tr><th scope="row">Night Shift或夜间模式</th><td>按显示器排除 Night Shift 与原彩显示；需要管理员批准并重新连接显示器</td><td>Windows 10 1703+ 可打开夜间模式设置；Windows 11 24H2+ 可直接禁用夜间模式</td></tr>
+                <tr><th scope="row">镜像显示</th><td>镜像中的物理显示器仍可单独选择</td><td>色调曲线影响共享的显示源；饱和度与 RGB 需要扩展模式</td></tr>
+                <tr><th scope="row">恢复更改</th><td>退出时恢复临时曲线、颜色配置文件和抖动设置；Night Shift和原彩显示排除设置会保留</td><td>退出时恢复临时伽马、色彩、视觉效果和夜间模式更改；异常退出后也可恢复色彩和夜间模式</td></tr>
                 <tr><th scope="row">登录时打开</th><td>支持</td><td>支持</td></tr>
                 <tr><th scope="row">当前下载版本的界面语言</th><td>12种语言</td><td>与 macOS 相同</td></tr>
-                <tr><th scope="row">管理员权限</th><td>仅可选的 Night Shift / 原彩显示排除设置需要</td><td>安装程序和应用均需要</td></tr>
+                <tr><th scope="row">管理员权限</th><td>仅可选的 Night Shift和原彩显示排除设置需要</td><td>安装程序和应用均需要</td></tr>
               </tbody>
             </table>
           </div>
         </section>
       </section>
 
-      <section class="download shell" id="download"><div class="download-content"><p class="section-number">下载</p><h2>让你的墨水屏<br><em>用起来更顺手。</em></h2><p>两个版本均免费开源。</p><div class="download-platforms"><a class="button button-light platform-download" data-download-platform="mac" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-v2.8.dmg"><span>macOS 2.8</span><span aria-hidden="true">↓</span></a><a class="button button-light platform-download" data-download-platform="windows" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-Windows-1.4-Setup.exe"><span>Windows 1.4</span><span aria-hidden="true">↓</span></a></div><p class="fine-print light">macOS 14+ Apple 芯片 · Windows 7 SP1–11 x64</p></div><img src="../app-icon.png" alt="" class="giant-icon"></section>
+      <section class="download shell" id="download">
+        <div class="download-content">
+          <h2>让你的墨水屏<br><em>用起来更顺手。</em></h2>
+          <p>两个版本均免费开源。</p>
+          <div class="download-platforms">
+            <div>
+              <a class="button button-light platform-download" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-v2.8.dmg">
+                <svg class="platform-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.8c0-2.2 1.8-3.3 1.9-3.4a4.1 4.1 0 0 0-3.2-1.7c-1.4-.1-2.7.8-3.4.8-.7 0-1.7-.8-2.9-.8a4.4 4.4 0 0 0-3.7 2.2c-1.6 2.8-.4 6.9 1.1 9.1.8 1.1 1.7 2.3 2.9 2.2 1.1 0 1.6-.7 3.1-.7 1.4 0 1.9.7 3.1.7 1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-2.9-1.1-2.9-3.6ZM14.5 6.2c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3Z"></svg>
+                <span>macOS 2.8</span><span aria-hidden="true">↓</span>
+              </a>
+              <p><strong>macOS 14及以上</strong><br>Apple芯片</p>
+            </div>
+            <div>
+              <a class="button button-light platform-download" aria-haspopup="dialog" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-Windows-1.4-Setup.exe">
+                <svg class="platform-icon" viewbox="0 0 24 24" aria-hidden="true"><path d="M3 5.2 10.6 4v7.3H3V5.2Zm8.6-1.4L21 2.5v8.8h-9.4V3.8ZM3 12.3h7.6v7.3L3 18.5v-6.2Zm8.6 0H21v8.8l-9.4-1.3v-7.5Z"></svg>
+                <span>Windows 1.4</span><span aria-hidden="true">↓</span>
+              </a>
+              <p><strong>Windows 7 SP1至11</strong><br>x64</p>
+            </div>
+          </div>
+        </div>
+        <img src="../app-icon.png" alt="" class="giant-icon">
+      </section>
     </main>
 
-    <dialog class="download-dialog" id="mac-download-dialog" aria-labelledby="mac-dialog-title">
-      <div class="dialog-panel"><button class="dialog-close" type="button" data-dialog-close aria-label="关闭">×</button><p class="dialog-platform">macOS 2.8</p><h2 id="mac-dialog-title">在 Mac 上安装</h2><ol class="install-steps"><li>下载并打开 DMG。</li><li>双击E-Ink Assistant，即可自动安装到“应用程序”并打开。</li></ol><div class="dialog-actions"><a class="button" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-v2.8.dmg">下载 macOS 2.8 <span aria-hidden="true">↓</span></a><a class="dialog-star" href="https://github.com/kiteretsu903/eink-assistant">如果对你有帮助，请在 GitHub 上点亮星标 <span aria-hidden="true">↗</span></a></div></div>
-    </dialog>
-
     <dialog class="download-dialog" id="windows-download-dialog" aria-labelledby="windows-dialog-title">
-      <div class="dialog-panel"><button class="dialog-close" type="button" data-dialog-close aria-label="关闭">×</button><p class="dialog-platform">WINDOWS 1.4</p><h2 id="windows-dialog-title">在 Windows 上安装</h2><ol class="install-steps"><li>下载并运行安装文件。</li><li>批准管理员权限提示。</li><li>从开始菜单或系统托盘打开 E‑Ink Assistant。</li></ol><p class="dialog-note">适用于 x64 计算机上的 Windows 7 SP1 至 Windows 11。可用控制项取决于 Windows 版本、GPU、驱动程序和显示连接方式。</p><div class="dialog-actions"><a class="button button-windows" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-Windows-1.4-Setup.exe">下载 Windows 1.4 <span aria-hidden="true">↓</span></a><a class="dialog-star" href="https://github.com/kiteretsu903/eink-assistant">如果对你有帮助，请在 GitHub 上点亮星标 <span aria-hidden="true">↗</span></a></div></div>
+      <div class="dialog-panel"><button class="dialog-close" type="button" data-dialog-close aria-label="关闭">×</button><p class="dialog-platform">WINDOWS 1.4</p><h2 id="windows-dialog-title">在 Windows 上安装</h2><ol class="install-steps"><li>下载并运行安装文件。</li><li>批准管理员权限提示。</li><li>从开始菜单或系统托盘打开 E‑Ink Assistant。</li></ol><p class="dialog-note">适用于 x64 计算机上的 Windows 7 SP1 至 Windows 11。可用控制项取决于 Windows 版本、GPU、驱动程序和显示连接方式。</p><div class="dialog-actions"><a class="button button-windows" href="https://github.com/kiteretsu903/eink-assistant/releases/download/macos-v2.8-windows-v1.4/E-Ink-Assistant-Windows-1.4-Setup.exe">下载 Windows 1.4 <span aria-hidden="true">↓</span></a></div></div>
     </dialog>
 
     <footer class="site-footer shell"><span>© 2026 E‑Ink Assistant</span><a href="https://github.com/kiteretsu903/eink-assistant">在 GitHub 上查看源码 <span aria-hidden="true">↗</span></a></footer>
 
-
-    <script src="../downloads.js?v=f3f62c4bdf4f"></script>
-  <script src="../locale.js?v=9beb06331181"></script>
+    <script src="../downloads.js?v=dbdcc9aecc08"></script>
+    <script src="../stars.js?v=08359380e119"></script>
+    <script src="../locale.js?v=9beb06331181"></script>
   </body>
 </html>
