@@ -1,4 +1,4 @@
-// Display enumeration shared by the CLI and the menu bar app.
+// Display enumeration shared by the tuning tools and the menu bar app.
 
 import Foundation
 import CoreGraphics
@@ -7,10 +7,8 @@ import ColorSync
 
 struct Display {
     let id: CGDirectDisplayID
-    let index: Int
     let isBuiltin: Bool
     let name: String
-    let size: CGSize
 }
 
 private func displayIDs(
@@ -48,17 +46,15 @@ private func colorSyncDisplayName(_ id: CGDirectDisplayID) -> String? {
 }
 
 private func displays(for ids: [CGDirectDisplayID]) -> [Display] {
-    ids.enumerated().map { index, id in
+    ids.map { id in
         let screen = NSScreen.screens.first {
             ($0.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")]
                 as? CGDirectDisplayID) == id
         }
         return Display(
             id: id,
-            index: index + 1,
             isBuiltin: CGDisplayIsBuiltin(id) != 0,
-            name: screen?.localizedName ?? colorSyncDisplayName(id) ?? "Display \(id)",
-            size: screen?.frame.size ?? CGDisplayBounds(id).size
+            name: screen?.localizedName ?? colorSyncDisplayName(id) ?? "Display \(id)"
         )
     }
 }
@@ -78,10 +74,6 @@ func controllableDisplays() -> [Display] {
         !activeSet.contains($0) && CGDisplayIsInMirrorSet($0) != 0
     }
     return displays(for: active + hiddenMirrorMembers)
-}
-
-func display(at index: Int) -> Display? {
-    activeDisplays().first { $0.index == index }
 }
 
 /// Renders a percentage without a trailing ".0" so profile names read as

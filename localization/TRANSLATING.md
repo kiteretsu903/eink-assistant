@@ -1,0 +1,7 @@
+# Translating E-Ink Assistant
+
+Read `localization/source/app.en.json`, `windows.en.json`, `site.en.json`, and `localization/SITE-CONTRACT.md`. Create COMPLETE `app.json`, `windows.json`, and `site.json` flat UTF-8 JSON maps with exactly the English keys. Translate every human-facing value naturally for software UI, using consistent terminology. Preserve brand names and unavoidable technical labels (RGB, Gamma, Windows, macOS, E-Ink Assistant, Bigme, firmware versions), literal `on`/`off` helper commands, all numbers, `%@`, `%1`, format placeholders, Markdown emphasis, and exact HTML tags/attributes. Do not translate URLs, shell commands, code, or program identifiers. Never fill untranslated prose with English to meet coverage; report uncertainty in a separate review note. Existing zh-Hans/zh-Hant/ja app and Windows translations should be reviewed and preserved where correct.
+
+For the 11 non-English locales with readme=true, also translate the FULL `localization/source/README.en.md`, preserving all sections/tables, accurate platform boundaries and exact commands. Write to `docs/i18n/README.<code>.md`. Adjust repository-relative links from docs/i18n/ with ../../ prefixes; website link should use https://kiteretsu903.github.io/eink-assistant/<code>/ (not for root English).
+
+After writing, validate JSON parse, exact key equality, nonempty values, and placeholder equality with English. Inspect the translated text for semantic mistakes, missing negations, inverted enable/disable/restore conditions, and mistranslated display recovery warnings.

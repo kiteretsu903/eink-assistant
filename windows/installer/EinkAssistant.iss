@@ -1,5 +1,5 @@
 #ifndef AppVersion
-  #define AppVersion "1.2"
+  #define AppVersion "1.4"
 #endif
 
 #ifndef SourceDir
@@ -57,7 +57,7 @@ WizardSizePercent=115
 WizardSmallImageFile=..\..\Resources\AppIcon.png
 WizardSmallImageFileDynamicDark=..\..\Resources\AppIcon.png
 SetupLogging=yes
-VersionInfoVersion=1.2.0.0
+VersionInfoVersion=1.4.0.0
 VersionInfoProductName={#AppName}
 VersionInfoProductVersion={#AppVersion}
 VersionInfoCompany={#AppPublisher}
@@ -68,6 +68,15 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "chinesesimplified"; MessagesFile: "{#ChineseSimplifiedIsl}"
 Name: "chinesetraditional"; MessagesFile: "{#ChineseTraditionalIsl}"
 Name: "japanese"; MessagesFile: "compiler:Languages\Japanese.isl"
+
+Name: "korean"; MessagesFile: "compiler:Languages\Korean.isl"
+Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "french"; MessagesFile: "compiler:Languages\French.isl"
+Name: "german"; MessagesFile: "compiler:Languages\German.isl"
+Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
+Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
+Name: "arabic"; MessagesFile: "compiler:Languages\Arabic.isl"
+Name: "hindi"; MessagesFile: "{#HindiIsl}"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked

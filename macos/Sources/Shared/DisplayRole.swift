@@ -32,12 +32,17 @@ enum DisplayRole {
 
     /// Any override already present. Read directly, since these files are
     /// world-readable even though writing them needs root.
-    private static func existingOverride(for displayID: CGDirectDisplayID) -> [String: Any]? {
-        let path = overridePath(for: displayID)
-        guard let data = FileManager.default.contents(atPath: path),
-              let plist = try? PropertyListSerialization.propertyList(
-                  from: data, options: [], format: nil) as? [String: Any]
-        else { return nil }
+    static func existingOverride(at url: URL) throws -> [String: Any] {
+        let data: Data
+        do {
+            data = try Data(contentsOf: url)
+        } catch CocoaError.fileReadNoSuchFile {
+            return [:]
+        }
+        guard let plist = try PropertyListSerialization.propertyList(
+            from: data, format: nil) as? [String: Any] else {
+            throw CocoaError(.propertyListReadCorrupt)
+        }
         return plist
     }
 
@@ -46,7 +51,7 @@ enum DisplayRole {
     /// An installed override wins because it is the user's chosen state.
     /// Otherwise fall back to the current display-mode classification.
     static func isTelevision(displayID: CGDirectDisplayID) -> Bool {
-        if let override = existingOverride(for: displayID),
+        if let override = try? existingOverride(at: URL(fileURLWithPath: overridePath(for: displayID))),
            let value = override["DisplayIsTV"] as? Bool {
             return value
         }
@@ -96,44 +101,39 @@ enum DisplayRole {
         defaults.removeObject(forKey: displayIDPrefix + uuid)
     }
 
-    enum RoleError: Error { case serializationFailed, authorizationFailed }
+    enum RoleError: Error { case authorizationFailed }
 
     /// Writes DisplayIsTV into the display's override, preserving every other
     /// key. Custom scaled resolutions in particular live in the same file and
     /// must survive.
     static func setTelevision(_ isTV: Bool, displayID: CGDirectDisplayID) throws {
-        var plist = existingOverride(for: displayID) ?? [:]
+        let destination = URL(fileURLWithPath: overridePath(for: displayID))
+        var plist = try existingOverride(at: destination)
         plist["DisplayIsTV"] = isTV
         // These identify the file's target and are expected to be present.
         plist["DisplayVendorID"] = Int(CGDisplayVendorNumber(displayID))
         plist["DisplayProductID"] = Int(CGDisplayModelNumber(displayID))
 
-        guard let data = try? PropertyListSerialization.data(
+        let data = try PropertyListSerialization.data(
             fromPropertyList: plist, format: .xml, options: 0)
-        else { throw RoleError.serializationFailed }
+        let staging = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try data.write(to: staging, options: .withoutOverwriting)
+        defer { try? FileManager.default.removeItem(at: staging) }
 
-        let staging = FileManager.default.temporaryDirectory
-            .appendingPathComponent("eink-display-override.plist")
-        try data.write(to: staging)
-
-        let destination = overridePath(for: displayID)
-        let directory = (destination as NSString).deletingLastPathComponent
-        let shell = "/bin/mkdir -p '\(directory)' && "
-            + "/bin/cp '\(staging.path)' '\(destination)' && "
-            + "/bin/chmod 644 '\(destination)'"
-
-        // One administrator prompt, via the standard authorization dialog.
-        let script = "do shell script \"\(shell.replacingOccurrences(of: "\"", with: "\\\""))\" "
-            + "with administrator privileges"
+        // Pass paths as arguments and let AppleScript quote each shell word.
+        let script = """
+        on run argv
+            set src to quoted form of (item 1 of argv)
+            set folder to quoted form of (item 2 of argv)
+            set dst to quoted form of (item 3 of argv)
+            do shell script "/bin/mkdir -p " & folder & " && /usr/bin/install -S -m 644 " & src & " " & dst with administrator privileges
+        end run
+        """
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
-        process.arguments = ["-e", script]
-        process.standardOutput = Pipe()
-        process.standardError = Pipe()
+        process.arguments = ["-e", script, staging.path, destination.deletingLastPathComponent().path, destination.path]
         try process.run()
         process.waitUntilExit()
-        try? FileManager.default.removeItem(at: staging)
-
         guard process.terminationStatus == 0 else { throw RoleError.authorizationFailed }
     }
 }

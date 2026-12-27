@@ -35,6 +35,14 @@ struct PanelState: Identifiable, Equatable {
     var roleNeedsReconnect: Bool
 }
 
+struct LocalizedAppError {
+    let key: String
+    var argument: String? = nil
+    var message: String {
+        argument.map { String(format: L(key), $0) } ?? L(key)
+    }
+}
+
 @MainActor
 final class AssistantModel: ObservableObject {
     static let shared = AssistantModel()
@@ -50,7 +58,7 @@ final class AssistantModel: ObservableObject {
     /// user-confirmed Shortcuts helper because direct defaults writes fail.
     @Published var reduceTransparency = false
     @Published var reduceMotion = false
-    @Published var helperReady = Shortcuts.wasInstalled
+    @Published var helperReady = false
     @Published var helperInstalling = false
     @Published var helperRunning = false
     @Published var helperFailed = false
@@ -64,7 +72,7 @@ final class AssistantModel: ObservableObject {
     /// action stores an explicit opt-out so it stays hidden after relaunch.
     @Published var showsHardwareSetupNotice = !UserDefaults.standard.bool(
         forKey: AssistantModel.hardwareNoticeSuppressKey)
-    @Published var lastError: String?
+    @Published var lastError: LocalizedAppError?
 
     // Writing a gamma table or a color profile makes macOS post a storm of
     // didChangeScreenParameters notifications — measured at 13 and 15 for a
@@ -77,8 +85,8 @@ final class AssistantModel: ObservableObject {
     private var forcedReapplyPending = false
     private var helperTask: Task<Void, Never>?
     private var accessibilityPresenceTask: Task<Void, Never>?
-    private var connectedEinkUUIDs: Set<String> = []
-    private var hasObservedEinkPresence = false
+    private var hasEink: Bool { panels.contains { $0.isEink } }
+    @Published private(set) var changingRole = false
 
     private func markSelfChange() {
         selfChangeUntil = Date().addingTimeInterval(1.5)
@@ -118,9 +126,24 @@ final class AssistantModel: ObservableObject {
         }
     }
 
-    init() {
+    let isLocalizationPreview: Bool
+
+    init(localizationPreview: Bool = false) {
+        isLocalizationPreview = localizationPreview
         Localization.refresh()
-        refresh()
+        if localizationPreview {
+            // Fictional display IDs, no discovery, notifications, profile/gamma
+            // writes, helpers, login-item registration, or restoration hooks.
+            panels = [PanelState(id: 0, name: "E-Ink Preview", isBuiltin: false,
+                isEink: true, saturation: 1.3, saturationPreset: 3,
+                rgbBalance: .identity, enhance: .off, textLevel: .medium,
+                advanced: false, custom: .identity, reduceShaking: false,
+                shakingSupported: true, isTelevision: false, roleNeedsReconnect: true)]
+            showsHardwareSetupNotice = true
+            return
+        }
+        helperReady = Shortcuts.wasInstalled
+        refresh(initial: true)
         launchAtLogin = SMAppService.mainApp.status == .enabled
 
         // The gamma table is volatile: macOS clears it on wake and on any
@@ -160,19 +183,14 @@ final class AssistantModel: ObservableObject {
         verifyAccessibilityHelperOnLaunch()
     }
 
-    func refresh() {
+    private func refresh(initial: Bool = false) {
         let discoveredDisplays = controllableDisplays()
         // Built-in panels are rarely the e-ink target. Keep the system's
         // discovery order within each group, but list external displays first
         // so the most likely choices are immediately visible.
         let displays = discoveredDisplays.filter { !$0.isBuiltin }
             + discoveredDisplays.filter { $0.isBuiltin }
-        let currentEinkUUIDs = Set(displays.compactMap { display -> String? in
-            guard EinkSettings.isEink(display.id) else { return nil }
-            return displayUUIDString(display.id)
-        })
-        let previousHadEink = !connectedEinkUUIDs.isEmpty
-        let currentlyHasEink = !currentEinkUUIDs.isEmpty
+        let previousHadEink = hasEink
 
         panels = displays.map { d in
             PanelState(
@@ -196,11 +214,8 @@ final class AssistantModel: ObservableObject {
             )
         }
 
-        connectedEinkUUIDs = currentEinkUUIDs
-        if hasObservedEinkPresence {
-            handleEinkPresenceTransition(from: previousHadEink, to: currentlyHasEink)
-        } else {
-            hasObservedEinkPresence = true
+        if !initial {
+            handleEinkPresenceTransition(from: previousHadEink, to: hasEink)
         }
     }
 
@@ -309,16 +324,11 @@ final class AssistantModel: ObservableObject {
         // ran the un-mark cleanup path and wiped the user's saturation.
         guard panels[i].isEink != value else { return }
 
-        let previouslyHadEink = panels.contains { $0.isEink }
+        let previouslyHadEink = hasEink
         markSelfChange()
         panels[i].isEink = value
         EinkSettings.setEink(value, for: id)
-        connectedEinkUUIDs = Set(panels.compactMap { panel in
-            guard panel.isEink else { return nil }
-            return displayUUIDString(panel.id)
-        })
-        handleEinkPresenceTransition(from: previouslyHadEink,
-                                     to: !connectedEinkUUIDs.isEmpty)
+        handleEinkPresenceTransition(from: previouslyHadEink, to: hasEink)
 
         // Dithering shimmer is the first thing people notice on e-ink, so
         // marking a display turns this on rather than making them find it.
@@ -365,7 +375,7 @@ final class AssistantModel: ObservableObject {
                                 displayName: panel.name)
             lastError = nil
         } catch {
-            lastError = String(format: L("error.color"), panel.name)
+            lastError = LocalizedAppError(key: "error.color", argument: panel.name)
         }
         // A profile write clears the hardware gamma table. Restore any active
         // Text Contrast, Video Enhance, or custom curve afterward.
@@ -432,21 +442,21 @@ final class AssistantModel: ObservableObject {
     /// an administrator password and a display reconnect, so it runs off the
     /// main thread and is never applied implicitly.
     func setTelevision(_ value: Bool, for id: CGDirectDisplayID) {
-        guard let i = index(of: id), panels[i].isTelevision != value else { return }
+        guard !changingRole, let i = index(of: id), panels[i].isTelevision != value else { return }
         let previous = panels[i].isTelevision
         panels[i].isTelevision = value          // optimistic, reverted on failure
-        Task.detached {
+        changingRole = true
+        Task {
+            defer { changingRole = false }
             do {
-                try DisplayRole.setTelevision(value, displayID: id)
-                await MainActor.run {
-                    DisplayRole.markReconnectNeeded(displayID: id)
-                    self.refreshRole(for: id)
-                }
+                try await Task.detached {
+                    try DisplayRole.setTelevision(value, displayID: id)
+                }.value
+                DisplayRole.markReconnectNeeded(displayID: id)
+                refreshRole(for: id)
             } catch {
-                await MainActor.run {
-                    if let j = self.index(of: id) { self.panels[j].isTelevision = previous }
-                    self.lastError = L("role.error")
-                }
+                if let j = index(of: id) { panels[j].isTelevision = previous }
+                lastError = LocalizedAppError(key: "role.error")
             }
         }
     }
@@ -510,8 +520,6 @@ final class AssistantModel: ObservableObject {
     /// A failed probe may be a transient Shortcuts service failure; preserve a
     /// previously verified marker instead of pretending the helper was deleted.
     private func verifyAccessibilityHelperOnLaunch() {
-        let wasPreviouslyKnown = helperReady
-        helperTask?.cancel()
         helperRunning = true
         helperTask = Task { @MainActor [weak self] in
             let succeeded = await Task.detached(priority: .utility) {
@@ -525,10 +533,8 @@ final class AssistantModel: ObservableObject {
                 self.helperReady = true
                 self.helperFailed = false
                 if self.autoAccessibility {
-                    self.setAccessibilityEnabled(!self.connectedEinkUUIDs.isEmpty)
+                    self.setAccessibilityEnabled(self.hasEink)
                 }
-            } else if !wasPreviouslyKnown {
-                self.helperReady = false
             }
         }
     }
@@ -567,16 +573,8 @@ final class AssistantModel: ObservableObject {
                     self.helperReady = true
                     self.helperInstalling = false
                     self.helperFailed = false
-                    try? await Task.sleep(nanoseconds: 700_000_000)
-                    self.refreshAccessibility()
-                    // The verification run has no input and is intentionally a
-                    // no-op. Complete Install & Enable explicitly: manual mode
-                    // turns the settings on, while automatic mode immediately
-                    // follows the current marked-display connection state.
-                    let desired = self.autoAccessibility
-                        ? !self.connectedEinkUUIDs.isEmpty
-                        : true
-                    DispatchQueue.main.async { self.setAccessibilityEnabled(desired) }
+                    // Verification takes no input. Apply the current choice explicitly.
+                    self.setAccessibilityEnabled(!self.autoAccessibility || self.hasEink)
                     return
                 }
             }
@@ -594,9 +592,8 @@ final class AssistantModel: ObservableObject {
         pendingAccessibilityState = enabled
         helperRunning = true
         helperTask = Task { @MainActor [weak self] in
-            let launched = Shortcuts.run(enabled ? .on : .off)
             guard let self, !Task.isCancelled else { return }
-            guard launched else {
+            guard Shortcuts.run(enabled ? .on : .off) else {
                 self.helperRunning = false
                 self.pendingAccessibilityState = nil
                 self.helperFailed = true
@@ -607,34 +604,17 @@ final class AssistantModel: ObservableObject {
             self.helperReady = true
             // Accessibility notifications are not synchronous. Poll briefly
             // so the toggle reflects the actual system result, not our intent.
-            var matched = false
-            for _ in 0..<8 {
-                try? await Task.sleep(nanoseconds: 400_000_000)
-                guard !Task.isCancelled else { return }
-                self.refreshAccessibility()
-                matched = enabled
-                    ? (self.reduceMotion && self.reduceTransparency)
-                    : (!self.reduceMotion && !self.reduceTransparency)
-                if matched { break }
-            }
-            self.helperRunning = false
-            // A URL launch cannot report when Shortcuts finishes, and macOS
-            // may publish these accessibility flags after our short polling
-            // window. The helper was independently verified at launch, so a
-            // late settings notification is not an installation failure.
-            self.helperFailed = false
-            if matched { self.pendingAccessibilityState = nil }
-
-            // Keep reconciling after the progress indicator disappears. This
-            // covers slower Shortcuts runs without letting a stale cached value
-            // replace the state the user just requested.
-            guard !matched else { return }
-            for _ in 0..<10 {
-                try? await Task.sleep(nanoseconds: 1_000_000_000)
+            // Stop showing progress after 3.2s, but allow late system updates.
+            for attempt in 1...18 {
+                try? await Task.sleep(nanoseconds: attempt <= 8 ? 400_000_000 : 1_000_000_000)
                 guard !Task.isCancelled else { return }
                 self.refreshAccessibility()
                 self.reconcilePendingAccessibilityState()
-                if self.pendingAccessibilityState == nil { return }
+                if self.pendingAccessibilityState == nil {
+                    self.helperRunning = false
+                    return
+                }
+                if attempt == 8 { self.helperRunning = false }
             }
             self.pendingAccessibilityState = nil
             self.helperFailed = true
@@ -647,31 +627,28 @@ final class AssistantModel: ObservableObject {
         UserDefaults.standard.set(enabled, forKey: "accessibility-auto-follow")
         if !enabled { accessibilityPresenceTask?.cancel() }
         if enabled && helperReady {
-            setAccessibilityEnabled(!connectedEinkUUIDs.isEmpty)
+            setAccessibilityEnabled(hasEink)
         }
     }
 
     func refreshAccessibility() {
+        guard !isLocalizationPreview else { return }
         let workspace = NSWorkspace.shared
         // NSWorkspace can retain its old values after Shortcuts changes these
         // settings while our panel remains open. CFPreferences reads the live
         // universal-access domain; fall back to the public API if a key is not
         // present on a future macOS release.
+        let domain = "com.apple.universalaccess" as CFString
+        CFPreferencesAppSynchronize(domain)
+        func universalAccessFlag(_ key: String, fallback: Bool) -> Bool {
+            (CFPreferencesCopyAppValue(key as CFString, domain) as? NSNumber)?.boolValue ?? fallback
+        }
         reduceTransparency = universalAccessFlag(
             "reduceTransparency",
             fallback: workspace.accessibilityDisplayShouldReduceTransparency)
         reduceMotion = universalAccessFlag(
             "reduceMotion",
             fallback: workspace.accessibilityDisplayShouldReduceMotion)
-    }
-
-    private func universalAccessFlag(_ key: String, fallback: Bool) -> Bool {
-        let domain = "com.apple.universalaccess" as CFString
-        CFPreferencesAppSynchronize(domain)
-        guard let value = CFPreferencesCopyAppValue(key as CFString, domain)
-        else { return fallback }
-        if let number = value as? NSNumber { return number.boolValue }
-        return fallback
     }
 
     private func reconcilePendingAccessibilityState() {
@@ -718,7 +695,7 @@ final class AssistantModel: ObservableObject {
             }
             lastError = nil
         } catch {
-            lastError = L("error.login")
+            lastError = LocalizedAppError(key: "error.login")
         }
         launchAtLogin = SMAppService.mainApp.status == .enabled
     }
@@ -849,13 +826,17 @@ struct PanelRow: View {
                     if !editing { model.setSaturation(panel.saturation, for: panel.id) }
                 }
             )
-            HStack(spacing: 6) {
+            LocalizedOptionsLayout() {
                 ForEach(0..<presets.count, id: \.self) { i in
                     let preset = presets[i]
                     let selected = panel.saturationPreset == i
-                    Button(L(preset.key)) {
+                    Button {
                         model.setSaturation(preset.value, presetIndex: i,
                                             for: panel.id)
+                    } label: {
+                        Text(L(preset.key))
+                            .fixedSize(horizontal: true, vertical: false)
+                            .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(EinkOutlinedButtonStyle(compact: true))
                     .font(.system(size: 14,
@@ -935,7 +916,8 @@ struct PanelRow: View {
         HStack(spacing: 8) {
             Text(title)
                 .font(.system(size: 13, weight: .semibold))
-                .frame(width: 48, alignment: .leading)
+                .frame(minWidth: 48, idealWidth: 80, maxWidth: 120, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
             EinkSlider(
                 value: value,
                 in: 0.0...2.0,
@@ -967,6 +949,7 @@ struct PanelRow: View {
                     .font(.system(size: 13)).foregroundStyle(EinkPalette.secondaryText)
             }
             CurvePlot(curve: displayedCurve, height: 96)
+                .environment(\.layoutDirection, .leftToRight)
         }
     }
 
@@ -987,6 +970,7 @@ struct PanelRow: View {
                     set: { model.setTelevision($0, for: panel.id) }
                 )) { EmptyView() }
                 .toggleStyle(EinkSwitchToggleStyle(showsLabel: false))
+                .disabled(model.changingRole)
                 .accessibilityLabel(roleTitle)
             }
 
@@ -1052,6 +1036,7 @@ struct PanelRow: View {
             if panel.advanced {
                 Text(L("advanced.note"))
                     .font(.system(size: 13)).foregroundStyle(EinkPalette.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
                 slider(L("curve.knee"), value: panel.custom.knee, range: 0.05...1.00) {
                     var c = panel.custom; c.knee = $0
                     model.setCustomCurve(c, for: panel.id)
@@ -1204,7 +1189,7 @@ struct PanelRow: View {
         label: @escaping (Option) -> String,
         set: @escaping (Option) -> Void
     ) -> some View {
-        HStack(spacing: 0) {
+        LocalizedOptionsLayout(spacing: 0) {
             ForEach(options.indices, id: \.self) { index in
                 let option = options[index]
                 let selected = option == selection
@@ -1215,7 +1200,9 @@ struct PanelRow: View {
                         .font(.system(size: 13,
                                       weight: selected ? .black : .regular))
                         .foregroundStyle(Color.primary)
-                        .frame(maxWidth: .infinity)
+                        .fixedSize(horizontal: true, vertical: false)
+                        .frame(minWidth: 64, maxWidth: .infinity)
+                        .padding(.horizontal, 6)
                         .padding(.vertical, 4)
                         .contentShape(Rectangle())
                 }
@@ -1226,11 +1213,6 @@ struct PanelRow: View {
                     }
                 }
 
-                if index < options.count - 1 {
-                    Rectangle()
-                        .fill(Color.primary)
-                        .frame(width: 1)
-                }
             }
         }
         .einkOutlinedArea(cornerRadius: 5)
@@ -1278,7 +1260,7 @@ struct HowItWorks: View {
 
 /// System-wide accessibility settings that help on e-ink, shown above the
 /// per-display controls because they apply to the whole Mac.
-private struct AccessibilityInstallGuide: View {
+struct AccessibilityInstallGuide: View {
     @Environment(\.dismiss) private var dismiss
     let install: () -> Void
 
@@ -1371,8 +1353,11 @@ struct SystemDisplayRow: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 8) {
                 Text(L("system.title")).font(.system(size: 15, weight: .semibold))
+                Spacer(minLength: 8)
                 Text(status).font(.system(size: 14)).foregroundStyle(EinkPalette.secondaryText)
-                Spacer()
+            }
+            HStack(spacing: 8) {
+                Spacer(minLength: 0)
                 if busy {
                     einkBusyIndicator
                 } else if model.helperReady {
@@ -1389,9 +1374,9 @@ struct SystemDisplayRow: View {
                     .font(.system(size: 13, weight: .semibold))
                     .buttonStyle(.plain)
                     .padding(.horizontal, 7)
-                    .frame(height: 30)
+                    .frame(minHeight: 30)
                     .einkOutlinedArea(cornerRadius: 5)
-                    .fixedSize()
+                    .fixedSize(horizontal: false, vertical: true)
                 }
                 Menu {
                     Button(L("system.open")) { model.openAccessibilitySettings() }
@@ -1438,8 +1423,11 @@ struct SystemDisplayRow: View {
         }
         .onAppear { model.refreshAccessibility() }
         .sheet(isPresented: $showInstallGuide) {
-            AccessibilityInstallGuide {
-                model.installAndEnableAccessibilityHelper()
+            HeightLimitedLocalizationView(width: 480, maximumHeight: max(300,
+                (NSScreen.main?.visibleFrame.height ?? 800) - 120)) {
+                AccessibilityInstallGuide {
+                    model.installAndEnableAccessibilityHelper()
+                }
             }
         }
     }
@@ -1466,9 +1454,7 @@ private struct HardwareSetupNotice: View {
                     Text((try? AttributedString(
                         markdown: L("hardware.notice.body")))
                         ?? AttributedString(L("hardware.notice.body")))
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.88)
-                        .allowsTightening(true)
+                        .fixedSize(horizontal: false, vertical: true)
                     Text(L("hardware.notice.bigme"))
                 }
                 .fixedSize(horizontal: false, vertical: true)
@@ -1516,7 +1502,7 @@ struct AssistantView: View {
             }
 
             if let error = model.lastError {
-                Text(error).font(.system(size: 14)).foregroundStyle(.red)
+                Text(error.message).font(.system(size: 14)).foregroundStyle(.red)
             }
 
             HowItWorks(language: model.language)
@@ -1527,8 +1513,7 @@ struct AssistantView: View {
                 Text(L("language.title")).font(.system(size: 15))
                 Spacer()
                 Menu {
-                    ForEach(0..<AppLanguage.allCases.count, id: \.self) { i in
-                        let lang = AppLanguage.allCases[i]
+                    ForEach(AppLanguage.allCases) { lang in
                         Button(lang.label) { model.setLanguage(lang) }
                     }
                 } label: {
@@ -1538,7 +1523,7 @@ struct AssistantView: View {
                 .padding(.horizontal, 8)
                 .padding(.vertical, 4)
                 .einkOutlinedArea(cornerRadius: 5)
-                .fixedSize()
+                .fixedSize(horizontal: false, vertical: true)
             }
 
             HStack(spacing: 8) {
@@ -1581,6 +1566,24 @@ struct AssistantScroll: View {
 
     /// Height of the pinned header, which the content measurement excludes.
     private static let headerHeight: CGFloat = 48
+
+    /// Include selected (heaviest) labels and real button/card padding so
+    /// changing the selection never changes the window width.
+    private var localizedPanelWidth: CGFloat {
+        func row(_ labels: [String], fontSize: CGFloat, minimum: CGFloat,
+                 padding: CGFloat, spacing: CGFloat) -> CGFloat {
+            let font = NSFont.systemFont(ofSize: fontSize, weight: .black)
+            return labels.reduce(CGFloat.zero) { total, label in
+                total + max(minimum, ceil((label as NSString).size(withAttributes: [.font: font]).width))
+                    + padding + 4
+            } + CGFloat(max(0, labels.count - 1)) * spacing
+        }
+        let saturation = row(["preset.bw", "preset.faded", "preset.factory", "preset.enhanced", "preset.vivid", "preset.anime"].map { L($0) },
+                             fontSize: 14, minimum: 0, padding: 14, spacing: 6)
+        let contrast = row(TextLevel.allCases.map(\.label), fontSize: 13, minimum: 64, padding: 12, spacing: 0)
+        let video = row(EnhanceLevel.allCases.map(\.label), fontSize: 13, minimum: 64, padding: 12, spacing: 0)
+        return max(540, max(saturation, contrast, video) + 32 + 28)
+    }
 
     private var clampedHeight: CGFloat {
         min(max(contentHeight + Self.headerHeight, Self.minHeight),
@@ -1625,7 +1628,9 @@ struct AssistantScroll: View {
         }
         // minWidth cannot be combined with a fixed height, so the height is
         // pinned by giving min and max the same value.
-        .frame(width: 540, height: clampedHeight)
+        .frame(width: localizedPanelWidth, height: clampedHeight)
+        .environment(\.locale, Locale(identifier: Localization.resource))
+        .environment(\.layoutDirection, Localization.isRightToLeft ? .rightToLeft : .leftToRight)
     }
 }
 
@@ -1687,6 +1692,14 @@ final class AssistantDelegate: NSObject, NSApplicationDelegate {
         NSApp.setActivationPolicy(.accessory)
         model = .shared
         installStatusItem()
+        NotificationCenter.default.addObserver(forName: Localization.didChange,
+            object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                self?.statusItem?.button?.image = NSImage(systemSymbolName: "book.pages",
+                    accessibilityDescription: L("app.title"))
+                self?.statusItem?.button?.toolTip = L("app.title")
+            }
+        }
         // After the status item exists, so the tip's arrow has something to
         // point at.
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
@@ -1733,7 +1746,33 @@ final class AssistantDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
+#if !LOCALIZATION_PREVIEW
 @main
+@MainActor
+enum Launcher {
+    static func main() {
+        // Keep the installer out of the normal display setup and quit cleanup.
+        do {
+            if try !Installer.needsInstallation(Bundle.main.bundleURL) {
+                EinkAssistantApp.main()
+                return
+            }
+        } catch {
+            _ = NSApplication.shared
+            NSAlert(error: error).runModal()
+            return
+        }
+        let app = NSApplication.shared
+        app.setActivationPolicy(.accessory)
+        Task {
+            do { try await Installer.install() }
+            catch { NSAlert(error: error).runModal() }
+            app.terminate(nil)
+        }
+        app.run()
+    }
+}
+
 struct EinkAssistantApp: App {
     @NSApplicationDelegateAdaptor(AssistantDelegate.self) var delegate
 
@@ -1743,3 +1782,5 @@ struct EinkAssistantApp: App {
         Settings { EmptyView() }
     }
 }
+
+#endif

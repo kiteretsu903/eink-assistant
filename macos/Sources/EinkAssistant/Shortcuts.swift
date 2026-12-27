@@ -26,7 +26,6 @@ enum Shortcuts {
     // detection deterministic without listing or inspecting the user's other
     // shortcuts.
     static let helperName = "E-Ink Assistant Settings Helper"
-    static let helperResource = "E-Ink Assistant Settings Helper"
 
     private static let tool = "/usr/bin/shortcuts"
     private static let installedKey = "accessibility-helper-version"
@@ -72,7 +71,7 @@ enum Shortcuts {
     }
 
     static var installerURL: URL? {
-        Bundle.main.url(forResource: helperResource, withExtension: "shortcut")
+        Bundle.main.url(forResource: helperName, withExtension: "shortcut")
     }
 
     /// Runs the helper without input and waits for a completion status. Missing

@@ -52,12 +52,6 @@
 .install-steps li { counter-increment: install; position: relative; padding: 15px 0 15px 47px; border-top: 1px solid var(--line); font-size: 14px; }
 .install-steps li::before { content: counter(install, decimal-leading-zero); position: absolute; left: 0; top: 15px; font: 16px var(--serif); }
 .dialog-note { margin: 20px 0 0; padding: 16px; background: var(--cream); color: #4f4c45; font-size: 13px; }
-.download-dialog details { margin-top: 18px; font-size: 13px; }
-.download-dialog summary { cursor: pointer; font-weight: 750; }
-.download-dialog details p { margin: 12px 0 8px; }
-.command-row { display: flex; align-items: stretch; gap: 8px; }
-.command-row code { flex: 1; min-width: 0; padding: 12px; overflow-x: auto; background: #e1ddd3; font-size: 11px; white-space: nowrap; }
-.command-row button { padding: 0 15px; border: 0; background: var(--ink); color: var(--paper); font: 700 11px var(--sans); cursor: pointer; }
 .dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 25px; }
 .dialog-star { color: inherit; font-size: 12px; font-weight: 750; text-underline-offset: 4px; }
 body:has(.download-dialog[open]) { overflow: hidden; }
@@ -85,8 +79,6 @@ body:has(.download-dialog[open]) { overflow: hidden; }
   .download-platforms .button { width: 100%; }
   .dialog-panel { padding: 29px 22px 25px; }
   .download-dialog h2 { font-size: 38px; }
-  .command-row { flex-direction: column; }
-  .command-row button { min-height: 42px; }
   .dialog-actions { align-items: stretch; flex-direction: column; }
   .dialog-actions .button { justify-content: space-between; width: 100%; }
 }

@@ -1,6 +1,10 @@
 # Windows changelog
 
-## 1.2 — Unreleased
+## v1.4 (Windows)
+
+- Choose from 12 interface languages, including right-to-left support for Arabic.
+
+## 1.2 — 2026-09-04
 
 - Separates an already-usable ACM pipeline from an ACM toggle that Windows
   actually permits the app to change. A retained `enabled` bit no longer causes

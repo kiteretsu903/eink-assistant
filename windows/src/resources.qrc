@@ -1,9 +1,30 @@
 <RCC>
   <qresource prefix="/">
     <file alias="app-icon.png">../../docs/app-icon.png</file>
+    <file alias="i18n/locales.json">../../Resources/locales.json</file>
     <file alias="i18n/en.strings">../../Resources/en.lproj/Localizable.strings</file>
+    <file alias="i18n/windows/en.strings">../../Resources/en.lproj/Windows.strings</file>
     <file alias="i18n/zh-Hans.strings">../../Resources/zh-Hans.lproj/Localizable.strings</file>
+    <file alias="i18n/windows/zh-Hans.strings">../../Resources/zh-Hans.lproj/Windows.strings</file>
     <file alias="i18n/zh-Hant.strings">../../Resources/zh-Hant.lproj/Localizable.strings</file>
+    <file alias="i18n/windows/zh-Hant.strings">../../Resources/zh-Hant.lproj/Windows.strings</file>
     <file alias="i18n/ja.strings">../../Resources/ja.lproj/Localizable.strings</file>
+    <file alias="i18n/windows/ja.strings">../../Resources/ja.lproj/Windows.strings</file>
+    <file alias="i18n/ko.strings">../../Resources/ko.lproj/Localizable.strings</file>
+    <file alias="i18n/windows/ko.strings">../../Resources/ko.lproj/Windows.strings</file>
+    <file alias="i18n/es.strings">../../Resources/es.lproj/Localizable.strings</file>
+    <file alias="i18n/windows/es.strings">../../Resources/es.lproj/Windows.strings</file>
+    <file alias="i18n/fr.strings">../../Resources/fr.lproj/Localizable.strings</file>
+    <file alias="i18n/windows/fr.strings">../../Resources/fr.lproj/Windows.strings</file>
+    <file alias="i18n/de.strings">../../Resources/de.lproj/Localizable.strings</file>
+    <file alias="i18n/windows/de.strings">../../Resources/de.lproj/Windows.strings</file>
+    <file alias="i18n/pt-BR.strings">../../Resources/pt-BR.lproj/Localizable.strings</file>
+    <file alias="i18n/windows/pt-BR.strings">../../Resources/pt-BR.lproj/Windows.strings</file>
+    <file alias="i18n/ru.strings">../../Resources/ru.lproj/Localizable.strings</file>
+    <file alias="i18n/windows/ru.strings">../../Resources/ru.lproj/Windows.strings</file>
+    <file alias="i18n/ar.strings">../../Resources/ar.lproj/Localizable.strings</file>
+    <file alias="i18n/windows/ar.strings">../../Resources/ar.lproj/Windows.strings</file>
+    <file alias="i18n/hi.strings">../../Resources/hi.lproj/Localizable.strings</file>
+    <file alias="i18n/windows/hi.strings">../../Resources/hi.lproj/Windows.strings</file>
   </qresource>
 </RCC>

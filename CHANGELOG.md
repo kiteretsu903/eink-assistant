@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.8 (macOS)
+
+- Double-click to install and open E-Ink Assistant.
+- Fixed display settings conflicts and cancelled shortcuts running unexpectedly.
+
 ## v2.6 — 2026-09-02
 
 - Added reliable support for mirrored displays. Hardware-mirrored secondary

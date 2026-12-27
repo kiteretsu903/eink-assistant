@@ -4,6 +4,11 @@ Background for anyone modifying this app, or investigating the same problem.
 The [README](README.md) covers using it; this covers why it works the way it
 does. Every number here was measured on a Bigme B251 Pro under macOS 27.
 
+## Localization
+
+Both apps and the website share the [locale registry](localization/README.md).
+See [macOS localization](macos/LOCALIZATION.md) and [Windows localization](windows/docs/TECHNICAL.md).
+
 ## Why three mechanisms
 
 | feature | mechanism | persists |
@@ -231,13 +236,13 @@ scripts/                  deterministic release-artwork generation
 
 `package-dmg.sh` uses the MIT-licensed
 [create-dmg](https://github.com/create-dmg/create-dmg) tool to apply the Finder
-window background, app placement, Applications alias, and volume icon. Install
+window background, single app icon placement, and volume icon. Install
 it with `brew install create-dmg`, or set `CREATE_DMG` to a checked-out
 `create-dmg` executable.
 
 ```
 ./build.sh
-./scripts/render-dmg-background.swift Resources/dmg-background.png
+# The checked-in background is Resources/dmg-background.tiff
 ./package-dmg.sh
 ```
 

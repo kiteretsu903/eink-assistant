@@ -1,7 +1,7 @@
 param(
     [ValidateSet('Debug','Release')]
     [string]$Configuration = 'Release',
-    [string]$Version = '1.2',
+    [string]$Version = '1.4',
     [string]$QtRoot = 'C:\Users\Admin\Qt',
     [string]$BuildDirectory = 'build-installer',
     [string]$InnoSetupCompiler,
@@ -67,6 +67,10 @@ if (-not $InnoSetupCompiler -or -not (Test-Path -LiteralPath $InnoSetupCompiler 
 }
 $translations = @(
     [pscustomobject]@{
+        Name = 'Unofficial/Hindi.islu'
+        SHA256 = 'FBB1045F3B25842BB926BDD5400D07875F4C8572B04FFAB14BB7ADD9882CC19B'
+    },
+    [pscustomobject]@{
         Name = 'ChineseSimplified.isl'
         SHA256 = 'E0B0B350E2245F3C5E65586DFE43D574F6E7F06F2261149ABA284954B3FC9A8D'
     },
@@ -77,13 +81,12 @@ $translations = @(
 )
 New-Item -ItemType Directory -Force -Path $installerOutput, $languageCache | Out-Null
 foreach ($translation in $translations) {
-    $translationPath = Join-Path $languageCache $translation.Name
+    $translationPath = Join-Path $languageCache (Split-Path -Leaf $translation.Name)
     $validCache = (Test-Path -LiteralPath $translationPath -PathType Leaf) -and
         ((Get-FileHash -Algorithm SHA256 -LiteralPath $translationPath).Hash -eq $translation.SHA256)
-    if (-not $validCache) {
-        $translationUrl = "https://raw.githubusercontent.com/jrsoftware/issrc/$innoSourceCommit/Files/Languages/$($translation.Name)"
-        Invoke-WebRequest -Uri $translationUrl -OutFile $translationPath -UseBasicParsing
-    }
+    if ($validCache) { continue }
+    $translationUrl = "https://raw.githubusercontent.com/jrsoftware/issrc/$innoSourceCommit/Files/Languages/$($translation.Name)"
+    Invoke-WebRequest -Uri $translationUrl -OutFile $translationPath -UseBasicParsing
     $actualHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $translationPath).Hash
     if ($actualHash -ne $translation.SHA256) {
         throw "Pinned installer translation failed SHA-256 validation: $translationPath"
@@ -93,6 +96,7 @@ foreach ($translation in $translations) {
 $simplifiedIsl = Join-Path $languageCache 'ChineseSimplified.isl'
 $traditionalIsl = Join-Path $languageCache 'ChineseTraditional.isl'
 & $InnoSetupCompiler `
+    "/DHindiIsl=$languageCache\Hindi.islu" `
     "/DAppVersion=$Version" `
     "/DSourceDir=$payloadRoot" `
     "/DOutputDir=$installerOutput" `

@@ -324,7 +324,7 @@ int main(int argc,char **argv) {
     auto services=std::make_unique<WindowsPlatformServices>();ApplicationController controller(std::move(services));std::atomic_bool initialized{false};std::thread initializer([&]{controller.initialize();initialized.store(true);});
     while(!initialized.load()){app.processEvents(QEventLoop::AllEvents,20);std::this_thread::sleep_for(std::chrono::milliseconds(16));}initializer.join();busy.hide();
     const QString currentExecutable=QDir::cleanPath(QCoreApplication::applicationFilePath());
-    Localization::instance().setLanguage(controller.settings().language);MainPanel panel(&controller);WelcomeDialog welcome(&controller);
+    MainPanel panel(&controller);WelcomeDialog welcome(&controller);
     bool trayLightBackground=ui::systemTrayUsesLightBackground();QSystemTrayIcon tray(ui::bookPagesTrayIcon(trayLightBackground));tray.setToolTip(L("app.title"));QMenu menu;auto *open=menu.addAction(L("app.title"));menu.addSeparator();auto *quit=menu.addAction(L("quit"));tray.setContextMenu(&menu);
     QTimer trayThemeTimer;trayThemeTimer.setInterval(2000);QObject::connect(&trayThemeTimer,&QTimer::timeout,&tray,[&]{const bool light=ui::systemTrayUsesLightBackground();if(light!=trayLightBackground){trayLightBackground=light;tray.setIcon(ui::bookPagesTrayIcon(light));}});trayThemeTimer.start();
     QTimer nightLightMaintenance;nightLightMaintenance.setInterval(2000);QObject::connect(&nightLightMaintenance,&QTimer::timeout,&controller,&ApplicationController::refreshNightLightState);nightLightMaintenance.start();
@@ -356,7 +356,7 @@ int main(int argc,char **argv) {
     }
 #endif
     QObject::connect(&tray,&QSystemTrayIcon::messageClicked,&panel,[&]{welcome.hide();panel.showPanel();});
-    QObject::connect(&controller,&ApplicationController::stateChanged,&tray,[&]{tray.setToolTip(L("app.title"));open->setText(L("app.title"));quit->setText(L("quit"));});
+    QObject::connect(&Localization::instance(),&Localization::languageChanged,&tray,[&]{tray.setToolTip(L("app.title"));open->setText(L("app.title"));quit->setText(L("quit"));});
     tray.show();
     QObject::connect(&welcome,&QDialog::finished,&panel,[&](int){panel.showPanelAfterTransientWindow();});
     const bool shouldShowWelcome=!backgroundLaunch&&controller.settings().showWelcome

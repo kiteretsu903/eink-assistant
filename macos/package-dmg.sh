@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build a standard drag-to-Applications release disk image with create-dmg.
+# Build a single-icon double-click release disk image with create-dmg.
 # https://github.com/create-dmg/create-dmg (MIT)
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
@@ -7,7 +7,7 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
 
 APP="E-Ink Assistant.app"
-BACKGROUND="Resources/dmg-background.png"
+BACKGROUND="Resources/dmg-background.tiff"
 
 if [ ! -d "$APP" ]; then
   echo "Missing $APP; run ./build.sh first." >&2
@@ -34,7 +34,7 @@ cleanup() {
 trap cleanup EXIT
 
 mkdir -p "$STAGE"
-cp -R "$APP" "$STAGE/"
+ditto "$APP" "$STAGE/$APP"
 
 "$CREATE_DMG_TOOL" \
   --overwrite \
@@ -42,15 +42,18 @@ cp -R "$APP" "$STAGE/"
   --volicon Resources/AppIcon.icns \
   --background "$BACKGROUND" \
   --window-pos 120 120 \
-  --window-size 660 400 \
-  --text-size 13 \
+  --window-size 640 373 \
+  --text-size 12 \
   --icon-size 96 \
-  --icon "E-Ink Assistant.app" 170 210 \
+  --icon "E-Ink Assistant.app" 320 150 \
   --hide-extension "E-Ink Assistant.app" \
-  --app-drop-link 490 210 \
   --no-internet-enable \
   --applescript-sleep-duration 10 \
   "$OUTPUT" "$STAGE"
 
+if [[ -n "${EINK_SIGNING_IDENTITY:-}" ]]; then
+  codesign --force --timestamp --sign "$EINK_SIGNING_IDENTITY" "$OUTPUT"
+  codesign --verify --strict "$OUTPUT"
+fi
 hdiutil verify "$OUTPUT"
 echo "Wrote $OUTPUT"
